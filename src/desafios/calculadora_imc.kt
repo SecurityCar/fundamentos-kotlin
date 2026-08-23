@@ -1,5 +1,6 @@
 package desafios
 
+import desafios.BMIClassification.Companion.generateClassification
 import kotlin.math.pow
 
 fun validateWeight(weight: Double?): Boolean {
@@ -14,15 +15,28 @@ fun calculateIMC(weight: Double, height: Double): Double{
     return weight / height.pow(2)
 }
 
-fun classifyingIMC(imc:Double): String{
-    return when{
-        imc < 18.5 -> "Abaixo do peso."
-        imc in 18.5..24.9 -> "Peso ideal."
-        imc in 25.0..29.9 -> "Sobrepeso."
-        imc in 30.0..34.9 -> "Obesidade Grau 1."
-        imc in 35.0..39.9 -> "Obesidade Grau 2."
-        imc > 39.9 -> "Obesidade Grau 3."
-        else -> "Desconhecido"
+
+enum class BMIClassification(val description: String){
+    UNKNOWN("Desconhecido."),
+    UNDERWEIGHT("Abaixo do peso."),
+    IDEAL_WEIGHT("Peso ideal"),
+    OVERWEIGHT("Sobrepeso."),
+    CLASS_I_OBESITY("Obesidade Grau 1."),
+    CLASS_II_OBESITY("Obesidade Grau 2."),
+    CLASS_III_OBESITY("Obesidade Grau 3.");
+
+    companion object{
+        fun generateClassification(imc: Double): BMIClassification{
+            return when {
+                imc < 18.5 -> UNDERWEIGHT
+                imc in 18.5..24.9 -> IDEAL_WEIGHT
+                imc in 25.0..29.9 -> OVERWEIGHT
+                imc in 30.0..34.9 -> CLASS_I_OBESITY
+                imc in 35.0..39.9 -> CLASS_II_OBESITY
+                imc > 39.9 -> CLASS_III_OBESITY
+                else -> UNKNOWN
+            }
+        }
     }
 }
 
@@ -46,8 +60,8 @@ fun main() {
         return
     }
 
-    val imc = calculateIMC(weight!!, height!!)
-    val classification = classifyingIMC(imc)
+    val bmi = calculateIMC(weight!!, height!!)
+    val classification = generateClassification(bmi)
 
-    println("O seu IMC é ${"%.1f".format(imc)} e sua classificação é ${classification}")
+    println("O seu IMC é ${"%.1f".format(bmi)} e sua classificação é ${classification.description}")
 }
