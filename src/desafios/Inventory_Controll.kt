@@ -14,6 +14,31 @@ interface Inventory<T>{
     fun search(id: Int)
     fun searchAll() : List<T>
 }
+
+class ProductInventory: Inventory<Product>{
+    private val productList = mutableListOf<Product>()
+
+    override fun insert(item: Product) {
+        TODO("Not yet implemented")
+    }
+
+    override fun update(item: Product) {
+        TODO("Not yet implemented")
+    }
+
+    override fun delete(id: Int) {
+        TODO("Not yet implemented")
+    }
+
+    override fun search(id: Int) {
+        TODO("Not yet implemented")
+    }
+
+    override fun searchAll(): List<Product> {
+        TODO("Not yet implemented")
+    }
+
+}
 fun main() {
 
 }
