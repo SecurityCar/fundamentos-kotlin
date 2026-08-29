@@ -116,7 +116,9 @@ fun main() {
 
         when(action){
             1 ->{
-
+                val product = registerProduct()
+                productInventory.insert(product)
+                println("The product was added!")
             }
             2 ->{
 
