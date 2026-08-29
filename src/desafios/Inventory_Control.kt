@@ -45,6 +45,51 @@ class ProductInventory: Inventory<Product>{
     }
 
 }
+
+fun addProduct(): Product{
+    var id: Int? = null
+    println("Insert the product's ID.")
+    while(id == null){
+        println("-> ")
+        id = readlnOrNull()?.toIntOrNull()
+        if(id == null){
+            println("ID invalid, please try again.")
+        }
+    }
+
+    var name: String? = null
+    println("Insert the product's name.")
+    while(name == null){
+        println("-> ")
+        name = readlnOrNull()
+        if(name == null){
+            println("Name invalid, please try again.")
+        }
+    }
+
+    var price: Double? = null
+    println("Insert the product's price.")
+    while(price == null){
+        println("-> R$")
+        price = readlnOrNull()?.toDoubleOrNull()
+        if(price == null){
+            println("Price invalid, please try again.")
+        }
+    }
+
+    var quantity: Int? = null
+    println("Insert the product's quantity.")
+    while(quantity == null){
+        println("-> ")
+        quantity = readlnOrNull()?.toIntOrNull()
+        if(quantity == null || quantity < 0){
+            println("Quantity invalid, please try again.")
+        }
+    }
+
+    return Product(id, name, price, quantity)
+}
+
 fun main() {
     val productInventory = ProductInventory()
 
