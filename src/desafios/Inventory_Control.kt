@@ -46,7 +46,7 @@ class ProductInventory: Inventory<Product>{
 
 }
 
-fun addProduct(): Product{
+fun registerProduct(): Product{
     var id: Int? = null
     println("Insert the product's ID.")
     while(id == null){
