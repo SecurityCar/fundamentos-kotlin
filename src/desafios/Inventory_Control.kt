@@ -1,0 +1,94 @@
+package desafios
+
+data class Product(
+    val id: Int,
+    val name: String,
+    val price: Double,
+    val quantity: Int
+)
+
+interface Inventory<T>{
+    fun insert(item: T)
+    fun update(item: T): Boolean
+    fun delete(id: Int): Boolean
+    fun search(id: Int): T?
+    fun searchAll() : List<T>
+}
+
+class ProductInventory: Inventory<Product>{
+    private val productList = mutableListOf<Product>()
+
+    override fun insert(item: Product) {
+        productList.add(item)
+    }
+
+    override fun update(item: Product): Boolean {
+        val index = productList.indexOfFirst { it.id == item.id }
+        return if (index != -1){
+            productList[index] = item
+            true
+        }else{
+            false
+        }
+    }
+
+    override fun delete(id: Int): Boolean {
+        return productList.removeIf { it.id == id }
+    }
+
+    override fun search(id: Int): Product? {
+        return productList.find { it.id == id }
+    }
+
+    override fun searchAll(): List<Product> {
+        return productList.toList()
+    }
+
+}
+fun main() {
+    val productInventory = ProductInventory()
+
+    var action: Int? = null
+    while(action != 5){
+        println(
+            """
+                +-------------------------------+
+                | Inventory Control - Products |
+                +-------------------------------+
+                | 1 - Add                       |
+                | 2 - Update                    |
+                | 3 - Search                    |
+                | 4 - Delete                    |
+                | 5 - Exit                      |
+                +-------------------------------+
+                """
+        )
+        println("CURRENT LIST OF PRODUCTS IN STOCK:")
+        println(productInventory.searchAll().joinToString("\n").ifEmpty { "No products have been added to inventory" })
+        println("-> ")
+
+        action = readlnOrNull()?.toIntOrNull()
+
+        when(action){
+            1 ->{
+
+            }
+            2 ->{
+
+            }
+            3 -> {
+
+            }
+            4 -> {
+
+            }
+            5 -> {
+                println("Thank you! Have a great day.")
+            }
+            else -> {
+                println("Invalid input. Please try again.")
+            }
+        }
+    }
+
+}
