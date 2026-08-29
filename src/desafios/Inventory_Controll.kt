@@ -9,9 +9,9 @@ data class Product(
 
 interface Inventory<T>{
     fun insert(item: T)
-    fun update(item: T)
-    fun delete(id: Int)
-    fun search(id: Int)
+    fun update(item: T): Boolean
+    fun delete(id: Int): Boolean
+    fun search(id: Int): T?
     fun searchAll() : List<T>
 }
 
@@ -19,23 +19,29 @@ class ProductInventory: Inventory<Product>{
     private val productList = mutableListOf<Product>()
 
     override fun insert(item: Product) {
-        TODO("Not yet implemented")
+        productList.add(item)
     }
 
-    override fun update(item: Product) {
-        TODO("Not yet implemented")
+    override fun update(item: Product): Boolean {
+        val index = productList.indexOfFirst { it.id == item.id }
+        return if (index != -1){
+            productList[index] = item
+            true
+        }else{
+            false
+        }
     }
 
-    override fun delete(id: Int) {
-        TODO("Not yet implemented")
+    override fun delete(id: Int): Boolean {
+        return productList.removeIf { it.id == id }
     }
 
-    override fun search(id: Int) {
-        TODO("Not yet implemented")
+    override fun search(id: Int): Product? {
+        return productList.find { it.id == id }
     }
 
     override fun searchAll(): List<Product> {
-        TODO("Not yet implemented")
+        return productList.toList()
     }
 
 }
