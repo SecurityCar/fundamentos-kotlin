@@ -173,7 +173,21 @@ fun main() {
                 }
             }
             3 -> {
+                var id: Int? = null
+                println("Insert the product's ID that you want to delete.")
+                while(id == null){
+                    println("-> ")
+                    id = readlnOrNull()?.toIntOrNull()
+                    if(id == null){
+                        println("ID invalid, please try again.")
+                    }
+                }
 
+                val target = productInventory.delete(id)
+                println(
+                    if(target) "The product was deleted!"
+                    else "The ID provided is invalid."
+                )
             }
             4 -> {
 
