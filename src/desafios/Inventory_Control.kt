@@ -90,6 +90,40 @@ fun registerProduct(): Product{
     return Product(id, name, price, quantity)
 }
 
+fun updateProduct(target: Product): Product{
+    var name: String? = null
+    println("Insert the product's name.")
+    while(name == null){
+        println("-> ")
+        name = readlnOrNull()?.ifEmpty { target.name }
+        if(name == null){
+            println("Name invalid, please try again.")
+        }
+    }
+
+    var price: Double? = null
+    println("Insert the product's price.")
+    while(price == null){
+        println("-> R$")
+        price = readlnOrNull()?.ifEmpty { target.price.toString() }?.toDoubleOrNull()
+        if(price == null){
+            println("Price invalid, please try again.")
+        }
+    }
+
+    var quantity: Int? = null
+    println("Insert the product's quantity.")
+    while(quantity == null){
+        println("-> ")
+        quantity = readlnOrNull()?.ifEmpty { target.quantity.toString() }?.toIntOrNull()
+        if(quantity == null || quantity < 0){
+            println("Quantity invalid, please try again.")
+        }
+    }
+
+    return Product(target.id, name, price, quantity)
+}
+
 fun main() {
     val productInventory = ProductInventory()
 
@@ -121,7 +155,22 @@ fun main() {
                 println("The product was added!")
             }
             2 ->{
+                var id: Int? = null
+                println("Insert the product's ID that you want to update.")
+                while(id == null){
+                    println("-> ")
+                    id = readlnOrNull()?.toIntOrNull()
+                    if(id == null){
+                        println("ID invalid, please try again.")
+                    }
+                }
 
+                val target = productInventory.search(id)
+                target?.let {
+                    val updatedProduct = updateProduct(it)
+                    productInventory.update(updatedProduct)
+                    println("The product was updated!")
+                }
             }
             3 -> {
 
