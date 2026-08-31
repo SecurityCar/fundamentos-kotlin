@@ -190,7 +190,21 @@ fun main() {
                 )
             }
             4 -> {
+                var id: Int? = null
+                println("Insert the product's ID that you want to search.")
+                while(id == null){
+                    println("-> ")
+                    id = readlnOrNull()?.toIntOrNull()
+                    if(id == null){
+                        println("ID invalid, please try again.")
+                    }
+                }
 
+                val target = productInventory.search(id)
+                println(
+                    if(target != null) "The product you searched is: $target"
+                    else "The ID provided is invalid."
+                )
             }
             5 -> {
                 println("Thank you! Have a great day.")
